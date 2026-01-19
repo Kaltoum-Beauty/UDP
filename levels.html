@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المهام الذكية | UDP GLOBAL</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #10b981;
+            --gold: #f59e0b;
+            --royal-blue: #2563eb;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .live-stat-bar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 12px 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .dot-live {
+            height: 10px; width: 10px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 5px;
+            animation: pulse-red 1.5s infinite;
+        }
+
+        .referral-card {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-right: 5px solid var(--gold);
+        }
+        .referral-card:hover { transform: translateY(-5px); }
+
+        .task-card {
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s all cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            height: 100%;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .task-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+
+        .task-icon { font-size: 2.8rem; margin-bottom: 12px; }
+        .task-title { font-weight: 800; font-size: 0.95rem; color: var(--primary); margin: 0; }
+
+        .gold-task {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 2px solid var(--gold);
+            animation: pulse-gold 2s infinite;
+        }
+        
+        .gulf-task {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 2px solid var(--royal-blue);
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .active-users-badge {
+            background: var(--gold);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            margin-top: 5px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="live-stat-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="small fw-bold">
+                <span class="dot-live"></span>
+                مباشر: <span id="onlineCount" class="text-danger">154</span> عضو يعملون الآن
+            </div>
+            <div class="fw-black text-primary">UDP GLOBAL</div>
+        </div>
+    </div>
+
+    <div class="container mt-2">
+        <div class="referral-card animate__animated animate__fadeIn" onclick="showReferralInfo()">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="fw-bold text-warning mb-1"><i class="fas fa-gift me-2"></i> نظام المكافآت</h6>
+                    <p class="small mb-0 opacity-75">اضغط هنا لمعرفة تفاصيل أرباح الاستقطاب الجديدة.</p>
+                </div>
+                <i class="fas fa-chevron-left opacity-50"></i>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
+            <h6 class="fw-bold mb-0 text-dark px-1"><i class="fas fa-list-ul me-2 text-accent"></i> قائمة المهام اليومية</h6>
+        </div>
+
+        <div class="row g-3" id="tasksContainer"></div>
+    </div>
+
+    <div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered mx-3">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 30px;">
+                <div class="modal-body text-center p-5">
+                    <div id="modalIconBox" class="mb-4"></div>
+                    <h4 id="modalTitle" class="fw-bold mb-3"></h4>
+                    <p id="modalDesc" class="text-muted mb-4"></p>
+                    <div id="modalFooterArea"></div>
+                    <button type="button" class="btn btn-link text-muted mt-3 w-100" data-bs-dismiss="modal">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // عداد النشطين
+        let goldenActiveUsers = 45;
+        setInterval(() => {
+            goldenActiveUsers = Math.floor(Math.random() * (74 - 20 + 1)) + 20;
+            const badge = document.getElementById('goldenBadge');
+            if(badge) badge.innerText = `نشط حالياً: ${goldenActiveUsers}`;
+        }, 3000);
+
+        // =============================================================
+        //  هنا فقط تقوم بتغيير الروابط والوصف يومياً
+        // =============================================================
+        const openTasks = [
+            { id: 1,  title: "المهمة الأولى", desc: "ضع وصف المهمة الأولى هنا", link: "https://google.com", icon: "fa-rocket", color: "#FF6B6B" },
+            { id: 2,  title: "المهمة الثانية", desc: "ضع وصف المهمة الثانية هنا", link: "https://google.com", icon: "fa-play-circle", color: "#4D96FF" },
+            { id: 3,  title: "المهمة الثالثة", desc: "ضع وصف المهمة الثالثة هنا", link: "https://google.com", icon: "fa-shield-alt", color: "#6BCB77" },
+            { id: 4,  title: "المهمة الرابعة", desc: "ضع وصف المهمة الرابعة هنا", link: "https://google.com", icon: "fa-search", color: "#F59E0B" },
+            { id: 5,  title: "المهمة الخامسة", desc: "ضع وصف المهمة الخامسة هنا", link: "https://google.com", icon: "fa-sync", color: "#9575DE" },
+            { id: 6,  title: "المهمة السادسة", desc: "ضع وصف المهمة السادسة هنا", link: "https://google.com", icon: "fa-comment-dots", color: "#FF8E9E" },
+            { id: 7,  title: "المهمة السابعة", desc: "ضع وصف المهمة السابعة هنا", link: "https://google.com", icon: "fa-sync", color: "#9575DE" },
+            { id: 8,  title: "المهمة الثامنة", desc: "ضع وصف المهمة الثامنة هنا", link: "https://google.com", icon: "fa-bolt", color: "#F7AD19" },
+            { id: 9,  title: "المهمة التاسعة", desc: "ضع وصف المهمة التاسعة هنا", link: "https://google.com", icon: "fa-file-download", color: "#00B894" },
+            { id: 10, title: "المهمة العاشرة", desc: "ضع وصف المهمة العاشرة هنا", link: "https://google.com", icon: "fa-user-check", color: "#636E72" },
+            
+            // مهام خاصة (مغلقة تلقائياً)
+            { id: 11, title: "المهمة الذهبية", desc: "مهمة حصرية للأعضاء القدماء فقط.", link: "#", icon: "fa-gem", color: "#f59e0b", isSpecial: true, type: 'golden' },
+            { id: 12, title: "عروض الخليج VIP", desc: "عروض متاحة حالياً فقط للمستثمرين في دول الخليج.", link: "#", icon: "fa-crown", color: "#2563eb", isSpecial: true, type: 'gulf' }
+        ];
+        // =============================================================
+
+        const container = document.getElementById('tasksContainer');
+        openTasks.forEach(task => {
+            let specialClass = task.type === 'golden' ? 'gold-task' : (task.type === 'gulf' ? 'gulf-task' : '');
+            let extraInfo = task.type === 'golden' ? `<span id="goldenBadge" class="active-users-badge">نشط حالياً: 45</span>` : '';
+            
+            container.innerHTML += `
+                <div class="col-6 col-md-4">
+                    <div class="task-card ${specialClass}" onclick="openTaskDetails(${task.id})">
+                        <i class="fas ${task.icon} task-icon" style="color: ${task.color}"></i>
+                        <p class="task-title">${task.title}</p>
+                        ${extraInfo}
+                    </div>
+                </div>
+            `;
+        });
+
+        function openTaskDetails(id) {
+            const task = openTasks.find(t => t.id === id);
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalIconBox = document.getElementById('modalIconBox');
+            const footerArea = document.getElementById('modalFooterArea');
+
+            modalTitle.innerText = task.title;
+            modalDesc.innerText = task.desc;
+            modalIconBox.innerHTML = `<i class="fas ${task.icon} animate__animated animate__zoomIn" style="font-size: 5rem; color: ${task.color}"></i>`;
+
+            if (task.isSpecial) {
+                footerArea.innerHTML = `<div class="alert alert-warning border-0 rounded-pill small fw-bold">هذه المهمة مغلقة حالياً أو تتطلب شروطاً خاصة</div>`;
+            } else {
+                // هنا يتم وضع الرابط تلقائياً عند الضغط
+                footerArea.innerHTML = `<a href="${task.link}" target="_blank" class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow">ابدأ المهمة الآن</a>`;
+            }
+
+            new bootstrap.Modal(document.getElementById('taskModal')).show();
+        }
+
+        function showReferralInfo() {
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalIconBox = document.getElementById('modalIconBox');
+            const footerArea = document.getElementById('modalFooterArea');
+
+            modalTitle.innerText = "تفاصيل مكافآت الاستقطاب";
+            modalDesc.innerHTML = "ستحصل على <b>100 درهم</b> عن كل 6 أشخاص قمت بإدخالهم للمنصة.<br><br>وفي حال أدخلت 6 أشخاص آخرين في المرات القادمة، سترتفع مكافأتك لتصبح <b>120 درهم</b> عن كل مجموعة.";
+            modalIconBox.innerHTML = `<i class="fas fa-coins text-warning animate__animated animate__bounceIn" style="font-size: 5rem;"></i>`;
+            footerArea.innerHTML = `<button class="btn btn-dark w-100 py-3 fw-bold rounded-pill shadow" data-bs-dismiss="modal">فهمت ذلك</button>`;
+            
+            new bootstrap.Modal(document.getElementById('taskModal')).show();
+        }
+
+        setInterval(() => {
+            const el = document.getElementById('onlineCount');
+            let current = parseInt(el.innerText);
+            el.innerText = current + (Math.random() > 0.5 ? 1 : -1);
+        }, 4000);
+    </script>
+</body>
+</html>
